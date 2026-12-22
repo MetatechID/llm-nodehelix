@@ -1,0 +1,45 @@
+# Publishes to PyPI, with attestations, when a version tag such as 0.1.0 is pushed.
+#
+# No token is needed. Before the first release, add a pending publisher at
+# https://pypi.org/manage/account/publishing/ with:
+#   Project: llm-nodehelix    Owner: MetatechID    Repository: llm-nodehelix
+#   Workflow: publish.yml     Environment: pypi
+name: Publish
+
+on:
+  push:
+    tags: ["*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Check that the tag matches the package version
+        run: grep -qxF "version = \"$GITHUB_REF_NAME\"" pyproject.toml
+      - run: pip install build uv
+      - run: sh tests/wheel.sh
+      - run: python -m build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: build
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
