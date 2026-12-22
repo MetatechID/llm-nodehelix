@@ -1,13 +1,13 @@
 [project]
 name = "llm-nodehelix"
-version = "0.1.0"
-description = "LLM plugin for DeepSeek, GLM and Seed models through the NodeHelix API"
+version = "0.1.1"
+description = "Use DeepSeek, GLM and Seed models from your terminal with the LLM command line tool and one NodeHelix API key"
 readme = "README.md"
 authors = [{name = "NodeHelix by Metatech", email = "contact@nodehelix.io"}]
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
-keywords = ["llm", "nodehelix", "deepseek", "glm", "openai-compatible"]
+keywords = ["llm", "nodehelix", "deepseek", "deepseek-v4", "glm", "cli", "command-line", "terminal", "openai-compatible"]
 dependencies = [
     "llm>=0.34",
     "httpx",
@@ -15,7 +15,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://nodehelix.io"
-Documentation = "https://nodehelix.io/docs"
+Documentation = "https://nodehelix.io/lp/llm-cli-deepseek"
 Repository = "https://github.com/MetatechID/llm-nodehelix"
 Issues = "https://github.com/MetatechID/llm-nodehelix/issues"
 Changelog = "https://github.com/MetatechID/llm-nodehelix/blob/main/CHANGELOG.md"

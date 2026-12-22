@@ -2,6 +2,8 @@
 
 [LLM](https://llm.datasette.io/) plugin for DeepSeek, GLM and Seed models through [NodeHelix](https://nodehelix.io/?utm_source=pypi&utm_medium=package). NodeHelix by Metatech is an OpenAI-compatible AI API, paid per use with no subscription.
 
+Step-by-step guide: [Ask DeepSeek from your terminal](https://nodehelix.io/lp/llm-cli-deepseek?utm_source=pypi&utm_medium=package).
+
 ## Installation
 
 Install this plugin in the same environment as [LLM](https://llm.datasette.io/en/stable/setup.html):
